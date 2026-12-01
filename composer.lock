@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "336de289e536d9a6475576ed734b827a",
+    "content-hash": "ed4c6f5ab8b7aab292bcabe9db3ffe73",
     "packages": [
         {
             "name": "adhocore/json-comment",
@@ -145,16 +145,16 @@
         },
         {
             "name": "axolotl-pm/bedrock-protocol",
-            "version": "64.0.0+bedrock-1.26.60",
+            "version": "64.0.2+bedrock-1.26.60",
             "source": {
                 "type": "git",
                 "url": "https://github.com/axolotl-pm/BedrockProtocol.git",
-                "reference": "f9d8b40da3940cef8242b0da34ba41fe49ea7364"
+                "reference": "316192185881019847caad9961d9f9cd4dfeb788"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/axolotl-pm/BedrockProtocol/zipball/f9d8b40da3940cef8242b0da34ba41fe49ea7364",
-                "reference": "f9d8b40da3940cef8242b0da34ba41fe49ea7364",
+                "url": "https://api.github.com/repos/axolotl-pm/BedrockProtocol/zipball/316192185881019847caad9961d9f9cd4dfeb788",
+                "reference": "316192185881019847caad9961d9f9cd4dfeb788",
                 "shasum": ""
             },
             "require": {
@@ -186,9 +186,9 @@
             "description": "An implementation of the Minecraft: Bedrock Edition protocol in PHP",
             "support": {
                 "issues": "https://github.com/axolotl-pm/BedrockProtocol/issues",
-                "source": "https://github.com/axolotl-pm/BedrockProtocol/tree/64.0.0+bedrock-1.26.60"
+                "source": "https://github.com/axolotl-pm/BedrockProtocol/tree/64.0.2+bedrock-1.26.60"
             },
-            "time": "2026-10-26T06:25:21+00:00"
+            "time": "2026-12-01T07:32:47+00:00"
         },
         {
             "name": "axolotl-pm/nethernet",
