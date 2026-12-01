@@ -151,7 +151,7 @@ final class DedicatedQueryNetworkInterface implements AdvancedNetworkInterface{
 	public function sendRawPacket(string $address, int $port, string $payload) : void{
 		if(@socket_sendto($this->socket, $payload, strlen($payload), 0, $address, $port) === false){
 			$errno = socket_last_error($this->socket);
-			throw new \RuntimeException("Failed to send to $address $port (errno $errno): " . trim(socket_strerror($errno)), $errno);
+			$this->logger->debug("Failed to send to $address $port (errno $errno): " . trim(socket_strerror($errno)));
 		}
 	}
 
