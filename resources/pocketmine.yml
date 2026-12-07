@@ -229,8 +229,8 @@ auto-report:
 
 anonymous-statistics:
   #Sends anonymous statistics for data aggregation, plugin usage tracking
-  enabled: false #TODO: re-enable this when we have a new stats host
-  host: stats.pocketmine.net
+  enabled: true
+  host: stats.axolotl-pm.org
 
 auto-updater:
   enabled: true
