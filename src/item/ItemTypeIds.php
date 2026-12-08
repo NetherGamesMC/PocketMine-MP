@@ -362,11 +362,13 @@ final class ItemTypeIds{
 	public const RECORD_LAVA_CHICKEN = 20323;
 	public const BAMBOO_HANGING_SIGN = 20324;
 	public const BAMBOO_SIGN = 20325;
-	public const CROSSBOW = 20326;
-	public const ELYTRA = 20327;
-	public const SHIELD = 20328;
+	public const POPLAR_HANGING_SIGN = 20326;
+	public const POPLAR_SIGN = 20327;
+	public const CROSSBOW = 20328;
+	public const ELYTRA = 20329;
+	public const SHIELD = 20330;
 
-	public const FIRST_UNUSED_ITEM_ID = 20329;
+	public const FIRST_UNUSED_ITEM_ID = 20331;
 
 	private static int $nextDynamicId = self::FIRST_UNUSED_ITEM_ID;
 

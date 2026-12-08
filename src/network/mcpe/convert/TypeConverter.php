@@ -90,13 +90,13 @@ class TypeConverter{
 
 	private SkinAdapter $skinAdapter;
 
-	public function __construct(int $protocolId){
+	public function __construct(int $protocolId, bool $blockNetworkIdsAreHashes = false){
 		$this->__protocolConstruct($protocolId);
 
 		//TODO: inject stuff via constructor
 		$this->blockItemIdMap = BlockItemIdMap::getInstance();
 
-		$this->blockTranslator = BlockTranslator::loadFromProtocolId($protocolId);
+		$this->blockTranslator = BlockTranslator::loadFromProtocolId($protocolId, $blockNetworkIdsAreHashes);
 
 		$this->itemTypeDictionary = ItemTypeDictionaryFromDataHelper::loadFromProtocolId($protocolId);
 		$this->itemDataDowngrader = new ItemIdMetaDowngrader($this->itemTypeDictionary, ItemTranslator::getItemSchemaId($protocolId));

@@ -28,12 +28,17 @@ use pocketmine\nbt\LittleEndianNbtSerializer;
 use pocketmine\nbt\tag\CompoundTag;
 use pocketmine\nbt\tag\Tag;
 use pocketmine\nbt\TreeRoot;
+use pocketmine\utils\Binary;
 use pocketmine\utils\Utils;
 use function count;
+use function hash;
 use function ksort;
 use const SORT_STRING;
 
 final class BlockStateDictionaryEntry{
+	// network ID for minecraft:unknown.
+	private const MINECRAFT_UNKNOWN = -2;
+
 	/**
 	 * @var string[]
 	 * @phpstan-var array<string, string>
@@ -41,6 +46,7 @@ final class BlockStateDictionaryEntry{
 	private static array $uniqueRawStates = [];
 
 	private string $rawStateProperties;
+	private ?int $networkIdHash = null;
 
 	/**
 	 * @param Tag[] $stateProperties
@@ -73,6 +79,36 @@ final class BlockStateDictionaryEntry{
 	}
 
 	public function getMeta() : int{ return $this->meta; }
+
+	public function getNetworkIdHash() : int{
+		//the client hashes the state as it appears in its own palette, so if the upgrader changed it, hash the original
+		return $this->networkIdHash ??= $this->oldBlockStateData !== null ?
+			self::calculateNetworkIdHash($this->oldBlockStateData->getName(), $this->oldBlockStateData->getStates()) :
+			self::calculateNetworkIdHash($this->stateName, self::decodeStateProperties($this->rawStateProperties));
+	}
+
+	/**
+	 * @param Tag[] $stateProperties
+	 * @phpstan-param array<string, Tag> $stateProperties
+	 */
+	private static function calculateNetworkIdHash(string $stateName, array $stateProperties) : int{
+		if($stateName === "minecraft:unknown"){
+			return self::MINECRAFT_UNKNOWN;
+		}
+
+		ksort($stateProperties, SORT_STRING);
+		$statesTag = CompoundTag::create();
+		foreach(Utils::stringifyKeys($stateProperties) as $name => $value){
+			$statesTag->setTag($name, $value);
+		}
+
+		$stateNbt = CompoundTag::create()
+			->setString(BlockStateData::TAG_NAME, $stateName)
+			->setTag(BlockStateData::TAG_STATES, $statesTag);
+		$encodedState = (new LittleEndianNbtSerializer())->write(new TreeRoot($stateNbt));
+
+		return Binary::readInt(hash('fnv1a32', $encodedState, binary: true));
+	}
 
 	/**
 	 * @return Tag[]

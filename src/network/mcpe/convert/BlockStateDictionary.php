@@ -49,6 +49,12 @@ use const JSON_THROW_ON_ERROR;
  */
 final class BlockStateDictionary{
 	/**
+	 * @var BlockStateDictionaryEntry[]
+	 * @phpstan-var array<int, BlockStateDictionaryEntry>
+	 */
+	private array $states = [];
+
+	/**
 	 * @var int[][]|int[]
 	 * @phpstan-var array<string, array<string, int>|int>
 	 */
@@ -68,11 +74,20 @@ final class BlockStateDictionary{
 	 * @phpstan-param array<string, array<string, Tag>> $addedPropertyDefaults
 	 */
 	public function __construct(
-		private array $states,
-		private array $addedPropertyDefaults = []
+		array $states,
+		private array $addedPropertyDefaults = [],
+		private bool $networkIdsAreHashes = false
 	){
 		$table = [];
-		foreach($this->states as $stateId => $stateNbt){
+		foreach($states as $stateId => $stateNbt){
+			$stateId = $this->networkIdsAreHashes ? $stateNbt->getNetworkIdHash() : $stateId;
+			if(isset($this->states[$stateId])){
+				$existingState = $this->states[$stateId];
+				throw new \InvalidArgumentException(
+					"Blockstate network ID collision between {$existingState->getStateName()} and {$stateNbt->getStateName()} ($stateId)"
+				);
+			}
+			$this->states[$stateId] = $stateNbt;
 			$table[$stateNbt->getStateName()][$stateNbt->getRawStateProperties()] = $stateId;
 		}
 
@@ -85,17 +100,19 @@ final class BlockStateDictionary{
 			}
 		}
 
-		$standardSkull = $this->stateDataToStateIdLookup[BlockTypeNames::SKELETON_SKULL];
-		foreach([
-			BlockTypeNames::WITHER_SKELETON_SKULL,
-			BlockTypeNames::ZOMBIE_HEAD,
-			BlockTypeNames::PLAYER_HEAD,
-			BlockTypeNames::CREEPER_HEAD,
-			BlockTypeNames::DRAGON_HEAD,
-			BlockTypeNames::PIGLIN_HEAD
-		] as $skull){
-			if(!isset($this->stateDataToStateIdLookup[$skull])){
-				$this->stateDataToStateIdLookup[$skull] = $standardSkull;
+		$standardSkull = $this->stateDataToStateIdLookup[BlockTypeNames::SKELETON_SKULL] ?? null;
+		if($standardSkull !== null){
+			foreach([
+				BlockTypeNames::WITHER_SKELETON_SKULL,
+				BlockTypeNames::ZOMBIE_HEAD,
+				BlockTypeNames::PLAYER_HEAD,
+				BlockTypeNames::CREEPER_HEAD,
+				BlockTypeNames::DRAGON_HEAD,
+				BlockTypeNames::PIGLIN_HEAD
+			] as $skull){
+				if(!isset($this->stateDataToStateIdLookup[$skull])){
+					$this->stateDataToStateIdLookup[$skull] = $standardSkull;
+				}
 			}
 		}
 	}
@@ -183,6 +200,8 @@ final class BlockStateDictionary{
 	 */
 	public function getStates() : array{ return $this->states; }
 
+	public function useBlockNetworkIdsHashes() : bool{ return $this->networkIdsAreHashes; }
+
 	/**
 	 * @return BlockStateData[]
 	 * @phpstan-return list<BlockStateData>
@@ -196,7 +215,7 @@ final class BlockStateDictionary{
 		);
 	}
 
-	public static function loadFromString(string $blockPaletteContents, string $metaMapContents) : self{
+	public static function loadFromString(string $blockPaletteContents, string $metaMapContents, bool $networkIdsAreHashes = false) : self{
 		$upgrader = GlobalBlockStateHandlers::getUpgrader()->getBlockStateUpgrader();
 		$metaMap = json_decode($metaMapContents, flags: JSON_THROW_ON_ERROR);
 		if(!is_array($metaMap)){
@@ -242,6 +261,6 @@ final class BlockStateDictionary{
 			}
 		}
 
-		return new self($entries, array_filter($addedPropertyDefaults, fn(array $properties) => count($properties) !== 0));
+		return new self($entries, array_filter($addedPropertyDefaults, fn(array $properties) => count($properties) !== 0), $networkIdsAreHashes);
 	}
 }

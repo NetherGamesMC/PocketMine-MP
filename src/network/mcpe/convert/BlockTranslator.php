@@ -193,12 +193,13 @@ final class BlockTranslator{
 	 */
 	private static array $loaded = [];
 
-	public static function loadFromProtocolId(int $protocolId) : BlockTranslator{
+	public static function loadFromProtocolId(int $protocolId, bool $networkIdsAreHashes = false) : BlockTranslator{
 		$paths = self::PATHS[$protocolId];
-		return self::$loaded[$paths[self::CANONICAL_BLOCK_STATES_PATH] . ":" . $paths[self::BLOCK_STATE_META_MAP_PATH]] ??= new self(
+		return self::$loaded[$paths[self::CANONICAL_BLOCK_STATES_PATH] . ":" . $paths[self::BLOCK_STATE_META_MAP_PATH] . ":" . ($networkIdsAreHashes ? "hash" : "id")] ??= new self(
 			BlockStateDictionary::loadFromString(
 				Filesystem::fileGetContents(str_replace(".nbt", $paths[self::CANONICAL_BLOCK_STATES_PATH] . ".nbt", BedrockDataFiles::CANONICAL_BLOCK_STATES_NBT)),
-				Filesystem::fileGetContents(str_replace(".json", $paths[self::BLOCK_STATE_META_MAP_PATH] . ".json", BedrockDataFiles::BLOCK_STATE_META_MAP_JSON))
+				Filesystem::fileGetContents(str_replace(".json", $paths[self::BLOCK_STATE_META_MAP_PATH] . ".json", BedrockDataFiles::BLOCK_STATE_META_MAP_JSON)),
+				$networkIdsAreHashes
 			),
 			GlobalBlockStateHandlers::getSerializer(),
 		);
@@ -262,6 +263,8 @@ final class BlockTranslator{
 	}
 
 	public function getBlockStateDictionary() : BlockStateDictionary{ return $this->blockStateDictionary; }
+
+	public function useBlockNetworkIdsHashes() : bool{ return $this->blockStateDictionary->useBlockNetworkIdsHashes(); }
 
 	public function getFallbackStateData() : BlockStateData{ return $this->fallbackStateData; }
 }

@@ -310,7 +310,7 @@ class NetworkSession{
 			$effectManager->getEffectRemoveHooks()->remove($effectRemoveHook);
 		});
 
-		$permissionHooks = $this->player->getPermissionRecalculationCallbacks();
+		$permissionHooks = $player->getPermissionRecalculationCallbacks();
 		$permissionHooks->add($permHook = function() : void{
 			$this->logger->debug("Syncing available commands and abilities/permissions due to permission recalculation");
 			$this->syncAbilities($this->player);
@@ -1088,9 +1088,16 @@ class NetworkSession{
 		}
 		$event = new PlayerResourcePackOfferEvent($this->info, $resourcePacks, $keys, $packManager->resourcePacksRequired());
 		$event->call();
-		$this->setHandler(new ResourcePacksPacketHandler($this, $event->getResourcePacks(), $event->getEncryptionKeys(), $event->mustAccept(), function() : void{
-			$this->createPlayer();
-		}));
+		$this->setHandler(new ResourcePacksPacketHandler(
+			$this,
+			$event->getResourcePacks(),
+			$event->getEncryptionKeys(),
+			$event->mustAccept(),
+			$this->server->getConfigGroup()->getConfigBool(YmlServerProperties::PLAYER_FORCE_DISABLE_VIBRANT_VISUALS, true),
+			function() : void{
+				$this->createPlayer();
+			}
+		));
 	}
 
 	private function beginSpawnSequence() : void{

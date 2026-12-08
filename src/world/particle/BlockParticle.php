@@ -35,6 +35,11 @@ abstract class BlockParticle implements Particle{
 	public function setBlockTranslator(BlockTranslator $blockTranslator) : void{
 		$this->blockTranslator = $blockTranslator;
 	}
+
+	public function getBlockTranslator() : BlockTranslator{
+		return $this->blockTranslator;
+	}
+
 	public function toRuntimeId() : int{
 		return $this->blockTranslator->internalIdToNetworkId($this->b->getStateId());
 	}
