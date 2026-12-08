@@ -94,7 +94,7 @@ class TypeConverter{
 		$this->__protocolConstruct($protocolId);
 
 		//TODO: inject stuff via constructor
-		$this->blockItemIdMap = BlockItemIdMap::getInstance();
+		$this->blockItemIdMap = BlockItemIdMap::getInstance($protocolId);
 
 		$this->blockTranslator = BlockTranslator::loadFromProtocolId($protocolId, $blockNetworkIdsAreHashes);
 

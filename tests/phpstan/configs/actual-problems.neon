@@ -619,8 +619,8 @@ parameters:
 			path: ../../../src/data/bedrock/block/convert/VanillaBlockMappings.php
 
 		-
-			message: '#^Parameter \#1 \$blockToItemId of class pocketmine\\data\\bedrock\\item\\BlockItemIdMap constructor expects array\<string, string\>, array\<mixed, mixed\> given\.$#'
-			identifier: argument.type
+			message: '#^Method pocketmine\\data\\bedrock\\item\\BlockItemIdMap\:\:loadFromFile\(\) should return array\<string, string\> but returns array\<mixed, mixed\>\.$#'
+			identifier: return.type
 			count: 1
 			path: ../../../src/data/bedrock/item/BlockItemIdMap.php
 
