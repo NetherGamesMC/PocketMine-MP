@@ -34,7 +34,6 @@ use pocketmine\network\mcpe\protocol\JigsawStructureDataPacket;
 use pocketmine\network\mcpe\protocol\ProtocolInfo;
 use pocketmine\network\mcpe\protocol\serializer\NetworkNbtSerializer;
 use pocketmine\network\mcpe\protocol\types\biome\BiomeDefinitionEntry;
-use pocketmine\network\mcpe\protocol\types\BlockPaletteEntry;
 use pocketmine\network\mcpe\protocol\types\CacheableNbt;
 use pocketmine\network\mcpe\protocol\types\SerializableVoxelCells;
 use pocketmine\network\mcpe\protocol\types\SerializableVoxelShape;
@@ -144,50 +143,22 @@ class StaticPacketCache{
 		return VoxelShapesPacket::create($shapes, $data->nameMap, 0);
 	}
 
-	/** @phpstan-return list<BlockPaletteEntry> */
-	private static function loadDataDrivenBlockPalette(string $filePath) : array{
-		$nbt = self::loadCompoundFromFile($filePath)->getRoot();
-		if(!$nbt instanceof CompoundTag){
-			throw new SavedDataLoadingException("$filePath should contain a CompoundTag, got " . get_debug_type($nbt));
-		}
-		$paletteNBT = $nbt->getListTag("blockPalette");
-		if($paletteNBT === null){
-			throw new SavedDataLoadingException("$filePath should contain a blockPalette ListTag");
-		}
-		$palette = [];
-		foreach($paletteNBT->getValue() as $entryNBT){
-			if(!$entryNBT instanceof CompoundTag){
-				throw new SavedDataLoadingException("$filePath blockPalette should contain CompoundTag entries, got " . get_debug_type($entryNBT));
-			}
-			$name = $entryNBT->getString("name");
-			$states = $entryNBT->getCompoundTag("states");
-			if($states === null){
-				throw new SavedDataLoadingException("$filePath blockPalette entry $name should contain a states CompoundTag");
-			}
-			$palette[] = new BlockPaletteEntry($name, new CacheableNbt($states));
-		}
-		return $palette;
-	}
-
 	private static function make() : self{
 		return new self(
 			BiomeDefinitionListPacket::fromDefinitions(self::loadBiomeDefinitionModel(BedrockDataFiles::BIOME_DEFINITIONS_JSON)),
 			BiomeDefinitionListPacket::createLegacy(self::loadCompoundFromFile(BedrockDataFiles::BIOME_DEFINITIONS_NBT)),
 			AvailableActorIdentifiersPacket::create(self::loadCompoundFromFile(BedrockDataFiles::ENTITY_IDENTIFIERS_NBT)),
 			JigsawStructureDataPacket::create(self::loadCompoundFromFile(BedrockDataFiles::JIGSAW_STRUCTURES_DATA_NBT)),
-			self::buildVoxelShapesPacket(self::loadVoxelShapesModel(BedrockDataFiles::VOXEL_SHAPES_JSON)),
-			self::loadDataDrivenBlockPalette(BedrockDataFiles::DATA_DRIVEN_BLOCKS_NBT)
+			self::buildVoxelShapesPacket(self::loadVoxelShapesModel(BedrockDataFiles::VOXEL_SHAPES_JSON))
 		);
 	}
 
-	/** @phpstan-param list<BlockPaletteEntry> $blockPaletteEntries */
 	public function __construct(
 		private BiomeDefinitionListPacket $biomeDefs,
 		private BiomeDefinitionListPacket $legacyBiomeDefs,
 		private AvailableActorIdentifiersPacket $availableActorIdentifiers,
 		private JigsawStructureDataPacket $jigsawStructureData,
-		private VoxelShapesPacket $voxelShapes,
-		private array $blockPaletteEntries
+		private VoxelShapesPacket $voxelShapes
 	){
 	}
 
@@ -205,13 +176,5 @@ class StaticPacketCache{
 
 	public function getVoxelShapes() : VoxelShapesPacket{
 		return $this->voxelShapes;
-	}
-
-	/**
-	 * @return BlockPaletteEntry[]
-	 * @phpstan-return list<BlockPaletteEntry>
-	 */
-	public function getBlockPaletteEntries() : array{
-		return $this->blockPaletteEntries;
 	}
 }

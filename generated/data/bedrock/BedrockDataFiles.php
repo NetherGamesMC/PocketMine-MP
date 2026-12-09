@@ -111,6 +111,8 @@ final class BedrockDataFiles{
 	public const CANONICAL_BLOCK_STATES_NBT = BEDROCK_DATA_PATH . '/canonical_block_states.nbt';
 	public const COMMAND_ARG_TYPES_JSON = BEDROCK_DATA_PATH . '/command_arg_types.json';
 	public const CREATIVE = BEDROCK_DATA_PATH . '/creative';
+	public const DATA_DRIVEN_BLOCKS_1_26_50_NBT = BEDROCK_DATA_PATH . '/data_driven_blocks-1.26.50.nbt';
+	public const DATA_DRIVEN_BLOCKS_1_26_60_NBT = BEDROCK_DATA_PATH . '/data_driven_blocks-1.26.60.nbt';
 	public const DATA_DRIVEN_BLOCKS_NBT = BEDROCK_DATA_PATH . '/data_driven_blocks.nbt';
 	public const ENTITY_ID_MAP_JSON = BEDROCK_DATA_PATH . '/entity_id_map.json';
 	public const ENTITY_IDENTIFIERS_NBT = BEDROCK_DATA_PATH . '/entity_identifiers.nbt';
