@@ -34,6 +34,7 @@ use pocketmine\nethernet\transport\webrtc\WebRtcTransportFactory;
 use pocketmine\network\mcpe\convert\TypeConverter;
 use pocketmine\network\mcpe\EntityEventBroadcaster;
 use pocketmine\network\mcpe\PacketBroadcaster;
+use pocketmine\network\mcpe\protocol\types\SCTPRecoveryProfile;
 use pocketmine\network\NetworkInterfaceStartException;
 use pocketmine\network\Transport;
 use pocketmine\Server;
@@ -57,7 +58,9 @@ use function phpversion;
 use function rtrim;
 use function str_starts_with;
 use function strlen;
+use function strtolower;
 use function substr;
+use function trim;
 use function umask;
 use function unpack;
 use function version_compare;
@@ -160,6 +163,7 @@ final class NetherNetTransport implements Transport{
 			if($mtu < WebRtcTransportFactory::MIN_MTU || $mtu > WebRtcTransportFactory::MAX_MTU){
 				throw new \InvalidArgumentException("mtu must be between " . WebRtcTransportFactory::MIN_MTU . " and " . WebRtcTransportFactory::MAX_MTU . ", got $mtu");
 			}
+			$sctpRecoveryProfile = $this->readSctpRecoveryProfile($configGroup);
 			if($configGroup->getPropertyBool(Yml::TRANSPORT_NETHERNET_BUILTIN_SIGNALING_ENABLED, true)){
 				$signaling = [$this->createBuiltinSignaling($configGroup, $networkId), ...$signaling];
 			}else{
@@ -184,8 +188,26 @@ final class NetherNetTransport implements Transport{
 			$this->configurator,
 			$packetBroadcaster,
 			$entityEventBroadcaster,
-			$typeConverter
+			$typeConverter,
+			$sctpRecoveryProfile
 		)];
+	}
+
+	private function readSctpRecoveryProfile(ServerConfigGroup $configGroup) : SCTPRecoveryProfile{
+		$name = $configGroup->getPropertyString(Yml::TRANSPORT_NETHERNET_SCTP_RECOVERY_PROFILE, "fast");
+		$profile = match(strtolower(trim($name))){
+			"conservative" => SCTPRecoveryProfile::CONSERVATIVE,
+			"balanced" => SCTPRecoveryProfile::BALANCED,
+			"fast" => SCTPRecoveryProfile::FAST,
+			default => null
+		};
+		if($profile === null){
+			$this->server->getLogger()->warning(Yml::TRANSPORT_NETHERNET_SCTP_RECOVERY_PROFILE . " must be one of conservative, balanced or fast, got \"$name\". Using fast");
+
+			return SCTPRecoveryProfile::FAST;
+		}
+
+		return $profile;
 	}
 
 	private function identityDomain(ServerConfigGroup $configGroup) : string{
