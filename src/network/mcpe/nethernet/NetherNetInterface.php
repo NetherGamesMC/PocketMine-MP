@@ -43,6 +43,7 @@ use pocketmine\network\mcpe\NetworkSession;
 use pocketmine\network\mcpe\PacketBroadcaster;
 use pocketmine\network\mcpe\protocol\PacketPool;
 use pocketmine\network\mcpe\protocol\ProtocolInfo;
+use pocketmine\network\mcpe\protocol\types\SCTPRecoveryProfile;
 use pocketmine\network\Network;
 use pocketmine\network\PacketHandlingException;
 use pocketmine\player\GameMode;
@@ -107,7 +108,8 @@ final class NetherNetInterface implements AdvancedNetworkInterface{
 		?NetherNetServerConfigurator $configurator,
 		private PacketBroadcaster $packetBroadcaster,
 		private EntityEventBroadcaster $entityEventBroadcaster,
-		private TypeConverter $typeConverter
+		private TypeConverter $typeConverter,
+		private SCTPRecoveryProfile $sctpRecoveryProfile = SCTPRecoveryProfile::FAST
 	){
 		$this->nonce = bin2hex(random_bytes(8));
 
@@ -327,7 +329,8 @@ final class NetherNetInterface implements AdvancedNetworkInterface{
 			$address,
 			$port,
 			new NetherNetIdentityKey($publicKeyDigest !== "" ? $publicKeyDigest : null),
-			true
+			true,
+			$this->sctpRecoveryProfile
 		);
 		$this->sessions[$sessionId] = $session;
 		$this->sessionIds[spl_object_id($session)] = $sessionId;

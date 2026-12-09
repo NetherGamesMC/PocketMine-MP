@@ -140,6 +140,12 @@ transport:
       #  username: <username for the TURN server>
       #  password: <password for the TURN server>
 
+    #How long clients wait before retrying lost data over NetherNet connections.
+    #Can be conservative, balanced or fast, from the longest wait to the shortest.
+    #Conservative is the vanilla behavior.
+    #Fast reduces stalls on packet loss, but may waste bandwidth on unstable connections.
+    sctp-recovery-profile: fast
+
     #Built-in signaling channels: HTTP signaling endpoint (GET/POST /v1/join) and LAN broadcast discovery.
     builtin-signaling:
       #Disable if signaling is handled externally (e.g. by a custom signaling plugin using NetherNetInterface::acceptOffer()).

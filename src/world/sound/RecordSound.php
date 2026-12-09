@@ -68,7 +68,7 @@ class RecordSound extends ProtocolSound{
 		}
 
 		return [
-			PlaySoundPacket::create($sound, $pos->x, $pos->y, $pos->z, 1, 1, 0, true, $this->serverSoundHandleId, null),
+			PlaySoundPacket::create($sound, $pos->x, $pos->y, $pos->z, 1, 1, 0, true, $this->serverSoundHandleId, null, null, null),
 			RecordStartedPacket::create(BlockPosition::fromVector3($pos), $this->serverSoundHandleId),
 		];
 	}
