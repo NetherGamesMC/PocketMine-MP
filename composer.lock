@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5df7c1cfac57ff73b3c8beaf7cc77b1b",
+    "content-hash": "41bc86e174dbd4d429da524deae1cd64",
     "packages": [
         {
             "name": "adhocore/json-comment",
@@ -343,16 +343,16 @@
         },
         {
             "name": "netresearch/jsonmapper",
-            "version": "v6.0.0",
+            "version": "dev-master",
             "source": {
                 "type": "git",
-                "url": "https://github.com/cweiske/jsonmapper.git",
-                "reference": "31226dd465e3e38f5a8f66ef1393cd8daad248dd"
+                "url": "https://github.com/axolotl-pm/jsonmapper.git",
+                "reference": "c704cf6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/cweiske/jsonmapper/zipball/31226dd465e3e38f5a8f66ef1393cd8daad248dd",
-                "reference": "31226dd465e3e38f5a8f66ef1393cd8daad248dd",
+                "url": "https://api.github.com/repos/axolotl-pm/jsonmapper/zipball/c704cf6",
+                "reference": "c704cf6",
                 "shasum": ""
             },
             "require": {
@@ -368,13 +368,26 @@
                 "psr/log": "^3.0",
                 "squizlabs/php_codesniffer": "^4.0"
             },
+            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-0": {
                     "JsonMapper": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "namespacetest\\": "tests/support/namespacetest",
+                    "othernamespace\\": "tests/support/othernamespace",
+                    "Enums\\": "tests/support/Enums"
+                },
+                "psr-0": {
+                    "JsonMapperTest_": "tests/support",
+                    "": [
+                        "tests/support/Zoo"
+                    ]
+                }
+            },
             "license": [
                 "OSL-3.0"
             ],
@@ -390,9 +403,9 @@
             "support": {
                 "email": "cweiske@cweiske.de",
                 "issues": "https://github.com/cweiske/jsonmapper/issues",
-                "source": "https://github.com/cweiske/jsonmapper/tree/v6.0.0"
+                "source": "https://github.com/axolotl-pm/jsonmapper/tree/master"
             },
-            "time": "2026-06-29T16:03:16+00:00"
+            "time": "2026-12-28T13:54:43+00:00"
         },
         {
             "name": "pocketmine/binaryutils",
@@ -2874,9 +2887,18 @@
             "time": "2025-11-17T20:03:58+00:00"
         }
     ],
-    "aliases": [],
+    "aliases": [
+        {
+            "package": "netresearch/jsonmapper",
+            "version": "9999999-dev",
+            "alias": "v6.0.0",
+            "alias_normalized": "6.0.0.0"
+        }
+    ],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "netresearch/jsonmapper": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {

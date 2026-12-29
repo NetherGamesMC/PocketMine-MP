@@ -39,7 +39,7 @@
       "axolotl-pm/bedrock-protocol": "~65.0.0+bedrock-1.26.70",
       "axolotl-pm/nethernet": "^0.4.0",
       "axolotl-pm/xoroshiro128pp": "^0.1.0",
-      "netresearch/jsonmapper": "~v6.0.0",
+      "netresearch/jsonmapper": "dev-master#c704cf6 as v6.0.0",
       "pocketmine/binaryutils": "^0.2.1",
       "pocketmine/callback-validator": "~1.0.4",
       "pocketmine/color": "^0.3.0",
@@ -102,5 +102,11 @@
          "@php build/codegen/pocketmine-yml-property-consts.php",
          "@php build/codegen/registry-interface.php src generated"
       ]
-   }
+   },
+   "repositories": [
+      {
+         "type": "vcs",
+         "url": "https://github.com/axolotl-pm/jsonmapper.git"
+      }
+   ]
 }
