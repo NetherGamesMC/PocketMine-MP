@@ -56,6 +56,10 @@ class Fire extends BaseFire implements Ageable, HorizontalConnectable{
 		$w->bool($this->connectedUp);
 	}
 
+	public function getLightLevel() : int{
+		return 15;
+	}
+
 	protected function getFireDamage() : int{
 		return 1;
 	}

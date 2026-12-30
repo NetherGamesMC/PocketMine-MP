@@ -102,6 +102,8 @@ class Explosion{
 
 		$mRays = $this->rays - 1;
 		$incendiary = $this->fireChance > 0;
+		$worldMinY = $this->world->getMinY();
+		$worldMaxY = $this->world->getMaxY();
 		for($i = 0; $i < $this->rays; ++$i){
 			for($j = 0; $j < $this->rays; ++$j){
 				for($k = 0; $k < $this->rays; ++$k){
@@ -126,6 +128,9 @@ class Explosion{
 							$pointerY += $shiftY;
 							$pointerZ += $shiftZ;
 
+							if($vBlockY < $worldMinY || $vBlockY >= $worldMaxY){
+								continue;
+							}
 							if($this->subChunkExplorer->moveTo($vBlockX, $vBlockY, $vBlockZ) === SubChunkExplorerStatus::INVALID){
 								continue;
 							}
@@ -244,6 +249,9 @@ class Explosion{
 
 		foreach($this->affectedBlocks as $hash => $block){
 			$pos = $block->getPosition();
+			if(!$this->world->isInWorld($pos->x, $pos->y, $pos->z)){
+				continue;
+			}
 			if($block instanceof TNT){
 				$block->ignite(mt_rand(10, 30));
 			}else{
